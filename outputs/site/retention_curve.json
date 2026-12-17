@@ -1,0 +1,14 @@
+[
+	{"months_since_first":1,"n_cohorts":22,"n_customers":4681,"weighted_retention_pct":20.89},
+	{"months_since_first":2,"n_cohorts":21,"n_customers":4459,"weighted_retention_pct":21.53},
+	{"months_since_first":3,"n_cohorts":20,"n_customers":4271,"weighted_retention_pct":21.12},
+	{"months_since_first":4,"n_cohorts":19,"n_customers":4164,"weighted_retention_pct":19.36},
+	{"months_since_first":5,"n_cohorts":18,"n_customers":4063,"weighted_retention_pct":18.51},
+	{"months_since_first":6,"n_cohorts":17,"n_customers":3955,"weighted_retention_pct":18.48},
+	{"months_since_first":7,"n_cohorts":16,"n_customers":3844,"weighted_retention_pct":18.63},
+	{"months_since_first":8,"n_cohorts":15,"n_customers":3738,"weighted_retention_pct":16.37},
+	{"months_since_first":9,"n_cohorts":14,"n_customers":3559,"weighted_retention_pct":15.0},
+	{"months_since_first":10,"n_cohorts":13,"n_customers":3433,"weighted_retention_pct":13.4},
+	{"months_since_first":11,"n_cohorts":12,"n_customers":3361,"weighted_retention_pct":13.98},
+	{"months_since_first":12,"n_cohorts":11,"n_customers":3285,"weighted_retention_pct":18.42}
+]

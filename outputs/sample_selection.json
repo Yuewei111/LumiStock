@@ -1,0 +1,4 @@
+[
+	{"sample_name":"main","min_weeks_with_sales":26,"n_post_warmup_weeks_available":78,"n_products_total":4702,"n_products_included":2363,"n_products_excluded":2339,"n_excluded_no_post_warmup_sales":490,"post_warmup_quantity_total":8337740,"pct_post_warmup_quantity_excluded":8.74,"post_warmup_revenue_total":14956943.59,"pct_post_warmup_revenue_excluded":8.86},
+	{"sample_name":"robust","min_weeks_with_sales":40,"n_post_warmup_weeks_available":78,"n_products_total":4702,"n_products_included":1702,"n_products_excluded":3000,"n_excluded_no_post_warmup_sales":490,"post_warmup_quantity_total":8337740,"pct_post_warmup_quantity_excluded":19.89,"post_warmup_revenue_total":14956943.59,"pct_post_warmup_revenue_excluded":20.33}
+]

@@ -1,0 +1,5 @@
+[
+	{"threshold":3,"n_warmup_customers":2681,"n_customers_at_or_above":881,"pct_customers":32.9,"pct_quantity":77.6,"p90_invoices":5},
+	{"threshold":6,"n_warmup_customers":2681,"n_customers_at_or_above":267,"pct_customers":10.0,"pct_quantity":44.2,"p90_invoices":5},
+	{"threshold":13,"n_warmup_customers":2681,"n_customers_at_or_above":53,"pct_customers":2.0,"pct_quantity":26.6,"p90_invoices":5}
+]

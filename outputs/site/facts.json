@@ -1,0 +1,3 @@
+[
+	{"raw_rows":1067371,"first_date":"2009-12-01","last_date":"2011-12-09","overlap_start":"2010-12-01","overlap_end":"2010-12-09","clean_rows":1001871,"clean_units":10969984,"clean_revenue":19249474.08,"n_products":4702,"n_customers":5851,"n_invoices":39390,"n_countries":43,"pct_rows_no_customer_id":22.62,"pct_units_no_customer_id":6.28,"pct_revenue_no_customer_id":13.37,"pct_rows_kept":93.86,"warmup_end":"2010-05-31"}
+]

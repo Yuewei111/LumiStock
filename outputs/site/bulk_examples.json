@@ -1,0 +1,7 @@
+[
+	{"stock_code":"37410","description":"BLACK AND WHITE PAISLEY FLOWER MUG","order_date":"2010-02-15","units":19152,"unit_price":0.1,"median_price":1.25,"median_weekly_units":16.0},
+	{"stock_code":"21091","description":"SET/6 WOODLAND PAPER PLATES","order_date":"2010-03-17","units":12960,"unit_price":0.1,"median_price":0.85,"median_weekly_units":24.0},
+	{"stock_code":"21099","description":"SET/6 STRAWBERRY PAPER CUPS","order_date":"2010-03-17","units":12960,"unit_price":0.1,"median_price":0.65,"median_weekly_units":15.5},
+	{"stock_code":"21085","description":"SET/6 WOODLAND PAPER CUPS","order_date":"2010-03-17","units":12744,"unit_price":0.1,"median_price":0.65,"median_weekly_units":18.0},
+	{"stock_code":"21092","description":"SET/6 STRAWBERRY PAPER PLATES","order_date":"2010-03-17","units":12480,"unit_price":0.1,"median_price":0.85,"median_weekly_units":13.0}
+]

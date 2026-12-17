@@ -1,0 +1,27 @@
+# 原始数据（45MB，不提交；下载方式见 README）
+UCI_Online_Retail_II/
+data/raw/
+*.xlsx
+
+# 中间结果
+data/processed/
+archive/legacy_demo/backend/data/processed/
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 前端
+node_modules/
+dist/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

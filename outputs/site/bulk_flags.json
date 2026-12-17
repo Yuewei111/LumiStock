@@ -1,0 +1,5 @@
+[
+	{"flag":"is_bulk_outlier","n_rows":327,"units":423159,"pct_units":3.86,"pct_revenue":0.42,"n_products":231},
+	{"flag":"is_huge_qty","n_rows":1233,"units":851462,"pct_units":7.76,"pct_revenue":3.34,"n_products":791},
+	{"flag":"is_low_price","n_rows":6417,"units":566881,"pct_units":5.17,"pct_revenue":0.81,"n_products":548}
+]

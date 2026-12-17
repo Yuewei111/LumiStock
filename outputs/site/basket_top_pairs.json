@@ -1,0 +1,14 @@
+[
+	{"code_a":"22745","name_a":"POPPY'S PLAYHOUSE BEDROOM","code_b":"22746","name_b":"POPPY'S PLAYHOUSE LIVINGROOM","n_together":461,"support":0.0117,"lift":45.8,"confidence_a_to_b":0.6558,"confidence_b_to_a":0.8174},
+	{"code_a":"22746","name_a":"POPPY'S PLAYHOUSE LIVINGROOM","code_b":"22748","name_b":"POPPY'S PLAYHOUSE KITCHEN","n_together":474,"support":0.012,"lift":44.68,"confidence_a_to_b":0.8404,"confidence_b_to_a":0.6397},
+	{"code_a":"22745","name_a":"POPPY'S PLAYHOUSE BEDROOM","code_b":"22748","name_b":"POPPY'S PLAYHOUSE KITCHEN","n_together":557,"support":0.0141,"lift":42.12,"confidence_a_to_b":0.7923,"confidence_b_to_a":0.7517},
+	{"code_a":"22578","name_a":"WOODEN STAR CHRISTMAS SCANDINAVIAN","code_b":"22579","name_b":"WOODEN TREE CHRISTMAS SCANDINAVIAN","n_together":437,"support":0.0111,"lift":40.53,"confidence_a_to_b":0.569,"confidence_b_to_a":0.7902},
+	{"code_a":"84596B","name_a":"SMALL DOLLY MIX DESIGN ORANGE BOWL","code_b":"84596F","name_b":"SMALL MARSHMALLOWS PINK BOWL","n_together":456,"support":0.0116,"lift":40.03,"confidence_a_to_b":0.623,"confidence_b_to_a":0.7439},
+	{"code_a":"21122","name_a":"SET/10 PINK POLKADOT PARTY CANDLES","code_b":"21124","name_b":"SET/10 BLUE SPOTTY PARTY CANDLES","n_together":488,"support":0.0124,"lift":37.92,"confidence_a_to_b":0.6055,"confidence_b_to_a":0.7758},
+	{"code_a":"21899","name_a":"KEY FOB , GARAGE DESIGN","code_b":"21901","name_b":"KEY FOB , BACK DOOR","n_together":402,"support":0.0102,"lift":37.0,"confidence_a_to_b":0.6463,"confidence_b_to_a":0.5843},
+	{"code_a":"22749","name_a":"FELTCRAFT PRINCESS CHARLOTTE DOLL","code_b":"22750","name_b":"FELTCRAFT PRINCESS LOLA DOLL","n_together":401,"support":0.0102,"lift":35.69,"confidence_a_to_b":0.5854,"confidence_b_to_a":0.6207},
+	{"code_a":"21239","name_a":"PINK  POLKADOT CUP","code_b":"21240","name_b":"BLUE POLKADOT CUP","n_together":520,"support":0.0132,"lift":35.56,"confidence_a_to_b":0.6933,"confidence_b_to_a":0.6771},
+	{"code_a":"21899","name_a":"KEY FOB , GARAGE DESIGN","code_b":"21900","name_b":"KEY FOB , SHED","n_together":467,"support":0.0119,"lift":35.42,"confidence_a_to_b":0.7508,"confidence_b_to_a":0.5593},
+	{"code_a":"20675","name_a":"BLUE POLKADOT BOWL","code_b":"20677","name_b":"PINK POLKADOT BOWL","n_together":459,"support":0.0117,"lift":34.42,"confidence_a_to_b":0.6633,"confidence_b_to_a":0.6047},
+	{"code_a":"22577","name_a":"WOODEN HEART CHRISTMAS SCANDINAVIAN","code_b":"22578","name_b":"WOODEN STAR CHRISTMAS SCANDINAVIAN","n_together":552,"support":0.014,"lift":34.03,"confidence_a_to_b":0.6635,"confidence_b_to_a":0.7188}
+]

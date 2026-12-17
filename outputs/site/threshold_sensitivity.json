@@ -1,0 +1,5 @@
+[
+	{"threshold":3,"pct_qty_new":11.36,"pct_qty_repeat":28.98,"pct_qty_high_frequency":59.66,"n_customers_ever_high_frequency":1691,"is_main_threshold":false},
+	{"threshold":6,"pct_qty_new":11.36,"pct_qty_repeat":47.9,"pct_qty_high_frequency":40.74,"n_customers_ever_high_frequency":651,"is_main_threshold":true},
+	{"threshold":13,"pct_qty_new":11.36,"pct_qty_repeat":65.05,"pct_qty_high_frequency":23.59,"n_customers_ever_high_frequency":146,"is_main_threshold":false}
+]

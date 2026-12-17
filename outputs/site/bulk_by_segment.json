@@ -1,0 +1,6 @@
+[
+	{"segment":"new","units":899726,"bulk_units":81352,"pct_bulk":9.04},
+	{"segment":"repeat","units":3793542,"bulk_units":86453,"pct_bulk":2.28},
+	{"segment":"high_frequency","units":3226773,"bulk_units":13826,"pct_bulk":0.43},
+	{"segment":"unknown","units":581251,"bulk_units":192,"pct_bulk":0.03}
+]
