@@ -1,82 +1,64 @@
 # LumiStock
 
-**Product-level customer composition and inventory decisions in e-commerce.**
+电商商品客户构成与销量波动研究
 
-Two products can sell the same number of units in a week but to very different buyers: one mostly to first-time customers, the other mostly to a few wholesalers who reorder every month. LumiStock asks whether this difference in *who buys* a product is associated with differences in its demand pattern, and whether it can help set better stock levels.
+同样一周卖出 100 件，有的商品主要卖给第一次来的新客户，有的主要卖给每个月固定补货的老客户。LumiStock 想回答的问题是：一个商品「是谁在买」，能不能帮商家更准确地判断它接下来的销量波动，为备货提供参考。
+
+> 这是一篇课程研究论文的配套项目。数据是观察数据，结论只说明相关关系，不代表因果。
+
+## 研究问题与方法
+
+- **数据**：UCI Online Retail II，英国一家线上礼品零售商 2009-12 至 2011-12 的约 107 万行交易记录。这家店的客户里批发商比较多，解读结果时要考虑这一点。
+- **客户构成**：按周把客户分成新客户、回头客和高频客户，再算出每个商品的件数分别由哪类客户买走。
+- **第一步**：用横截面回归，分析商品的客户构成和下一阶段销量波动之间的关系。
+- **第二步**：以「只用历史销量」为基线，比较加入客户构成后，样本外的销量预测误差是否估得更准，用覆盖率和 pinball loss 评估。
+
+## 主要发现
+
+加入客户构成后，样本外预测误差的估计比只用历史销量更准确。
+
+回归和预测评估部分的代码正在整理，之后会补充到本仓库。
+
+## 数据处理流程
+
+每一步都是一个独立的 DuckDB SQL 文件：读入上一步的结果，输出新的文件，可以单独运行和检查。
+
+| 步骤 | 文件 | 做什么 |
+|---|---|---|
+| 00 | `sql/00_load_raw.sql` | 读入原始 Excel 数据 |
+| 01 | `sql/01_explore.sql` | 探索数据，为清洗规则找依据（只读） |
+| 02 | `sql/02_clean.sql` | 清洗数据：去重，去掉取消的订单、异常数量和价格、运费等非商品记录 |
+| 03 | `sql/03_customers.sql` | 按周给客户分层：新客户 / 回头客 / 高频客户 |
+| 04 | `sql/04_cohort_retention.sql` | 按首次购买月份计算客户留存 |
+| 05 | `sql/05_basket.sql` | 商品关联分析：哪些商品常被一起购买 |
+| 06 | `sql/06_week_calendar.sql` | 生成交易周历和「商品 × 周」的面板数据 |
+| 90 | `sql/90_site_export.sql` | 把结果整理成网站使用的 JSON 文件 |
+
+## 几个关键处理
+
+- **不用未来的数据**：给客户分层时，只用这一周之前的购买记录，避免分析时偷看到「未来的信息」。
+- **客户构成按件数算**：一个商品的客户构成，看的是各类客户买走的件数占比，而不是人数占比。
+- **节假日单独处理**：圣诞节关店的两周算作缺失，而不是销量为零。
+
+## 展示网站
+
+`src/` 里是用 React + Vite 做的静态网站（中文），网站上的数字都直接读取 `outputs/` 里的结果文件。网站由我提出需求，借助 Codex 和 Claude Code 开发，并根据效果反复修改迭代。
+
+## 运行方式
+
+需要 Python 3.12。第一次运行步骤 00 时需要联网，用来安装 DuckDB 的 Excel 扩展。
 
 ```
-Customer-level history → Product-level customer composition → Demand characteristics → Inventory decisions
-```
-
-The study uses observational data, so all results are described as associations, not causal effects.
-
-> **Status (December 2026):** data cleaning, time-sliced customer segmentation, cohort retention, basket analysis and the weekly calendar are done, and a first version of the static website (`src/`, in Chinese) presents these results. Product composition, demand classification, forecasting and inventory simulation are in progress.
-
-## Data
-
-[UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii): 1,067,371 transaction lines from a UK online gift retailer, 2009-12-01 to 2011-12-09. Many of its customers are wholesalers, which matters when reading "high-frequency customer" results.
-
-## Pipeline
-
-Every data step is a standalone DuckDB SQL file that reads parquet and writes parquet/JSON, so each step can be run and checked on its own.
-
-| Step | File | What it does | Main output |
-|---|---|---|---|
-| 00 | `sql/00_load_raw.sql` | Load both Excel sheets, convert types, remove nothing | `data/processed/raw_transactions.parquet` |
-| 01 | `sql/01_explore.sql` | Exploration that justifies each cleaning rule (read-only) | printed results |
-| 02 | `sql/02_clean.sql` | 8 cleaning steps, each logged with rows, units and revenue removed | `clean_transactions.parquet`, `cancellations.parquet`, `outputs/cleaning_log.json` |
-| 03 | `sql/03_customers.sql` | Weekly customer segments (new / repeat / high-frequency) using **only past history** | `customer_week_segments.parquet`, `outputs/segment_weekly_summary.json` |
-| 04 | `sql/04_cohort_retention.sql` | Monthly cohort retention matrix | `outputs/cohort_retention.json` |
-| 05 | `sql/05_basket.sql` | Product association rules (support, confidence, lift) | `outputs/basket_rules.json` |
-| 06 | `sql/06_week_calendar.sql` | Trading calendar (closed / partial / edge weeks), product × week panel, sample selection | `week_calendar.parquet`, `product_week_panel.parquet`, `outputs/sample_selection.json` |
-| 90 | `sql/90_site_export.sql` | Reshape results of 02–06 into small JSON files for the website, then re-check the key numbers | `outputs/site/*.json` |
-
-### Cleaning summary
-
-From `outputs/cleaning_log.json`:
-
-| # | Step | Rows removed | Rows after |
-|---|---|---:|---:|
-| 0 | Raw data | – | 1,067,371 |
-| 1 | Remove the overlap between the two Excel sheets (2010-12-01 to 12-09) | 22,523 | 1,044,848 |
-| 2 | Normalise stock codes and descriptions (e.g. `85123a` → `85123A`) | 0 | 1,044,848 |
-| 3 | Remove exact duplicate lines | 11,812 | 1,033,036 |
-| 4 | Remove orders fully cancelled within 24 hours (one-to-one matching) | 1,433 | 1,031,603 |
-| 5 | Remove cancellation invoices (`C…`) | 19,104 | 1,012,499 |
-| 6 | Remove other non-positive quantities (stock adjustments) | 3,393 | 1,009,106 |
-| 7 | Remove non-positive prices | 2,626 | 1,006,480 |
-| 8 | Remove non-product codes (postage, fees, manual adjustments) | 4,609 | 1,001,871 |
-
-1,001,871 lines (93.86%) remain. Lines without a customer ID (22.6% of lines but only 6.3% of units) stay in product demand but are left out of composition measures.
-
-## Key decisions
-
-- **No look-ahead in segmentation.** A customer's segment in week *t* is computed only from purchases before week *t*, using a 26-week look-back window (`RANGE BETWEEN INTERVAL 182 DAY PRECEDING AND INTERVAL 7 DAY PRECEDING`). The first 26 weeks are a warm-up period. The high-frequency threshold (≥ 6 orders in 26 weeks, about one order a month) was chosen from warm-up data only, and thresholds of 3 and 13 are used as robustness checks.
-- **Cancellations matched to orders.** An order line cancelled in full by the same customer within 24 hours is treated as a mistaken order and removed. Later cancellations are treated as returns and the original sale is kept. Matching is one-to-one.
-- **Composition by units, not head count.** A product's composition is the share of its units bought by each customer segment.
-- **Zero-filling only where a product is on sale.** Weekly series are filled with zeros only between a product's first and last sales week. The two Christmas closure weeks are treated as missing, not as zero demand, and the incomplete first and last weeks are dropped.
-
-## First results
-
-- **Retention:** across complete cohorts, 20.9% of customers buy again in the month after their first purchase. Retention falls to its lowest point, 13.4%, in month 10 and rises again to 18.4% in month 12, which suggests an annual reorder cycle.
-- **Baskets:** the strongest association rules link variants of the same product line (lift ≈ 46), which suggests that wholesale buyers order whole collections together.
-- **Segments:** after the warm-up period, repeat customers account for 44.6% of units, high-frequency customers for 38.0%, new customers for 10.6% and lines without a customer ID for 6.8%.
-
-## Reproduce
-
-Requires Python 3.12. The first run of step 00 needs internet access to install DuckDB's Excel extension.
-
-```bash
 python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt   # macOS/Linux: .venv/bin/python
+.venv/Scripts/python -m pip install -r requirements.txt   # macOS/Linux：.venv/bin/python
 ```
 
-Download `online_retail_II.xlsx` from the UCI link above into `data/raw/`, then run the steps in order from the project root:
+把 `online_retail_II.xlsx` 下载到 `data/raw/`，然后在项目根目录按顺序运行：
 
-```bash
+```
 python analysis/run_sql.py sql/00_load_raw.sql
 python analysis/run_sql.py sql/02_clean.sql
-python analysis/run_sql.py sql/01_explore.sql      # optional; section 11 needs step 02
+python analysis/run_sql.py sql/01_explore.sql      # 可选
 python analysis/run_sql.py sql/03_customers.sql
 python analysis/run_sql.py sql/04_cohort_retention.sql
 python analysis/run_sql.py sql/05_basket.sql
@@ -84,25 +66,25 @@ python analysis/run_sql.py sql/06_week_calendar.sql
 python analysis/run_sql.py sql/90_site_export.sql
 ```
 
-To build and view the website (requires Node.js and pnpm):
+查看网站（需要 Node.js 和 pnpm）：
 
-```bash
+```
 pnpm install
 pnpm build
 pnpm preview
 ```
 
-## Repository layout
+## 目录结构
 
 ```
-sql/         numbered DuckDB queries (the data pipeline)
-analysis/    Python runner and, later, models and simulation
-docs/        exploration findings and method notes
-outputs/     JSON results used by the website and the thesis
-data/        raw and processed data (not committed; see data/README.md)
-src/         static website (React + Vite + Recharts); every number is read from outputs/
+sql/         按顺序编号的 DuckDB 查询（数据处理流程）
+analysis/    Python 运行脚本
+docs/        数据探索记录和方法说明
+outputs/     网站使用的结果文件
+data/        原始和处理后的数据（不上传，见 data/README.md）
+src/         展示网站（React + Vite + Recharts）
 ```
 
-## Tech stack
+## 技术栈
 
-DuckDB SQL for data preparation; Python (pandas, scikit-learn, LightGBM) for modelling; React + Vite + Recharts for a static website.
+DuckDB SQL、Python（pandas）、React + Vite + Recharts
